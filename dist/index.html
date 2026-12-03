@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research what helps Urban Company customers book again within 90 days.">
+  <title>AI powered research analysis | Urban Company</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="decision-dashboard.css">
+  <script defer src="validation-data.js"></script>
+  <script defer src="validation-engine.js"></script>
+  <script defer src="secondary-evidence.js"></script>
+  <script defer src="dashboard.js"></script>
+  <script defer src="research.js"></script>
+  <script defer src="research-gaps-analysis.js"></script>
+  <script defer src="validation-view.js"></script>
+  <script defer src="metric-analysis.js"></script>
+  <script defer src="secondary-comparisons.js"></script>
+  <script defer src="research-gaps-view.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner"><a href="#analysis" class="brand"><span class="mark" aria-hidden="true">uc</span> Urban Company </a></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy"><h1>AI powered research analysis</h1><p>Consumer retention research · Urban Company</p></div>
+    </section>
+    <nav class="tabs" aria-label="Dashboard views">
+      <a id="nav-analysis" href="#analysis">Research analysis</a>
+      <a id="nav-paths" href="#paths">Customer paths</a>
+      <a id="nav-validation" href="#validation">Form validation</a>
+      <a id="nav-metric-analysis" href="#metric-analysis">Metric Analysis</a>
+      <a id="nav-confidence" href="#confidence">Evidence &amp; Confidence</a>
+    </nav>
+    <section id="filters" class="filters" aria-label="Public evidence filters">
+      <label>Service category<select id="service"><option value="">All categories</option></select></label>
+      <label>Platform<select id="platform"><option value="">All platforms</option></select></label>
+      <label>Evidence view<select id="mode"><option value="">All relevant accounts</option><option value="curated">Curated accounts only</option><option value="actions">Accounts with an action</option><option value="no-complaint">Without complaint sites</option></select></label>
+      <button id="reset" class="quiet">Reset filters</button>
+    </section>
+    <section class="view" id="analysis" aria-labelledby="analysis-title" hidden>
+      <div class="heading analysis-heading"><div><h2 id="analysis-title">Repeat Booking Patterns</h2><p>Compare what customers did, why they did it, and where the evidence is thin.</p></div></div>
+      <div class="selection-toolbar" id="segment-selection" hidden><span id="segment-selection-label"></span><button type="button" id="clear-segment">Clear segment</button></div>
+      <div class="decision-grid lower">
+        <section class="panel decision-panel">
+          <div class="heading"><div><h3>Reported Booking Behavior by Group</h3><p>Select a group to focus the reasons comparison and Metric Analysis.</p></div><label>Group by<select id="decision-segment"><option value="route">Reported action</option><option value="reason">Recorded reason</option><option value="category">Reported service category</option></select></label></div>
+          <div class="chart-coverage"><span id="segment-coverage"></span><button type="button" class="segment-link" id="segment-unclear" hidden></button></div>
+          <div id="segment-columns"></div>
+          <div id="decision-segments" class="table-wrap"></div><p id="decision-segment-note" class="caption"></p>
+        </section>
+        <section class="panel decision-panel"><h3>Reasons by Reported Behavior</h3><p>Compare reasons in accounts that report repeat UC use or choosing another option.</p><div id="decision-drivers" class="table-wrap"></div><p id="decision-testing" class="caption"></p></section>
+      </div>
+      <p class="sample-note"><b>Public accounts</b> These counts describe reported behavior. Verified 90-day booking pairs require dated, eligible bookings.</p>
+      <section class="panel lower evidence-sources" aria-labelledby="sources-title">
+        <div class="heading">
+          <div><h3 id="sources-title">Secondary research sources</h3><p id="source-totals"></p></div>
+          <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/1HKoloCzLFUMXTeS7rbz9sWG2AwLJTofNoQlRplo42K4/edit#gid=1972891788" target="_blank" rel="noopener noreferrer">Open evidence sheet</a>
+        </div>
+        <ul id="source-platforms" class="source-platforms" aria-label="Collected and eligible records by platform"></ul>
+        <p class="caption">Collected counts all rows. Eligible counts each included record once. Source-traced reviews can inform themes while manual checks are pending.</p>
+      </section>
+      <details class="panel lower"><summary>Public Evidence Checks and Research Gaps</summary>
+      <p>Each column shows the share of public records that mention a theme.</p>
+      <div id="decision-sensitivity" class="table-wrap"></div>
+      <p class="caption">Removing sources shows which findings depend on where the evidence came from.</p>
+      <section class="panel lower"><h3>What Public Accounts Reported</h3><p>Counts describe the active secondary dataset.</p><div id="analysis-coverage" class="bars"></div><p class="caption">City and household comparisons need more complete records and similar follow-up.</p></section>
+      <section class="panel lower gap-audit" aria-labelledby="gap-audit-title">
+        <div class="heading gap-audit-heading">
+          <div><h3 id="gap-audit-title">Research Gaps &amp; Evidence Limitations</h3><p id="gap-audit-base"></p></div>
+        </div>
+        <p id="gap-audit-status" class="gap-status" role="status">Loading the evidence review…</p>
+        <div id="gap-audit-matrix" class="table-wrap" role="region" aria-labelledby="gap-audit-title" tabindex="0" hidden></div>
+        <details class="gap-audit-refresh">
+          <summary>Refresh secondary evidence</summary>
+          <p>Upload a fresh Evidence CSV.</p>
+          <div class="gap-inputs">
+            <div class="evidence-file-control">
+              <button type="button" class="cell-button" id="gap-choose-file" aria-describedby="gap-file-name">Choose Evidence CSV</button>
+              <input type="file" id="gap-evidence-file" accept=".csv,text/csv" hidden>
+              <span id="gap-file-name">Loading built-in baseline…</span>
+            </div>
+          </div>
+        </details>
+      </section>
+      </details>
+    </section>
+    <section class="view" id="metric-analysis" aria-labelledby="metric-analysis-title" hidden>
+      <div class="heading analysis-heading"><div><h2 id="metric-analysis-title">Metric Analysis</h2><p>See what may stop customers from booking again and which ideas could help.</p></div></div>
+      <section class="panel north-star">
+        <div><h3>90-Day Repeat Booking Rate</h3><p>Of customers with an eligible first completed booking and a full 90 days of follow-up, the share who complete another eligible booking in that time.</p></div>
+      </section>
+      <div class="selection-toolbar" id="metric-selection" hidden><span id="metric-selection-label"></span><button type="button" id="clear-metric-segment">Clear segment</button></div>
+      <div class="driver-layout lower">
+        <section class="panel decision-panel"><h3>After the First Booking</h3><p>Select a step to see related opportunities.</p><div id="metric-tree" class="driver-tree"></div><p class="caption">One respondent could report several needs. Read each count separately because the Form cannot establish the order of bookings.</p></section>
+        <section class="panel decision-panel"><div class="heading"><div><h3>Opportunity comparison</h3><p id="metric-actions-title"></p></div><button type="button" id="clear-branch" hidden>Show all</button></div><div id="metric-actions" class="table-wrap"></div><p class="caption">Public accounts and Form responses are separate samples. Confidence shows how well the theme is supported. Priority also depends on what the app can change.</p><div id="metric-detail"></div></section>
+      </div>
+      <section class="panel lower decision-panel"><h3>Opportunity Evidence by Reported Behavior</h3><p>See how often each opportunity theme appears in three public-account groups. Select a count to read the evidence.</p><div id="metric-behavior" class="table-wrap"></div><p class="caption" id="metric-behavior-note"></p></section>
+    </section>
+    <section class="view" id="paths" aria-labelledby="paths-title" hidden>
+      <div class="layout">
+        <section class="panel"><h2 id="paths-title">What Customers Did Next</h2><div class="chart-coverage"><span id="path-denominator"></span><button type="button" class="segment-link" id="path-unclear" hidden></button></div><div id="paths-chart" class="path-flow"></div><p class="caption">Flow widths show account counts. Select a link to read the original action and service details.</p></section>
+        <section class="panel"><h2>Reported Booking Timing</h2><p>Timing reported in the selected public accounts.</p><div id="timing-chart" class="dot-chart"></div><p class="caption">Approximate dates or routines alone cannot confirm a repeat within 90 days.</p></section>
+      </div>
+      <section class="panel lower"><div class="heading"><div><h2>Next Actions by Group</h2><p>Select a count to read the accounts.</p></div><label>Group by<select id="segment"><option value="category">Service category</option><option value="city">City</option><option value="household">Household type</option><option value="discovery">How customers found UC</option></select></label></div><div id="matrix" class="table-wrap"></div></section>
+    </section>
+    <section class="view" id="validation" aria-labelledby="validation-title" hidden>
+      <div class="heading validation-head"><div><h2 id="validation-title">What Customers Reported</h2><p id="survey-base"></p></div><span class="pill">Separate Form sample</span></div>
+      <section class="panel primary-upload" aria-labelledby="primary-upload-title">
+        <div class="heading">
+          <div><h3 id="primary-upload-title">Update primary research data</h3><p>Use a Form responses CSV to refresh the dashboard for this session.</p></div>
+          <div class="evidence-file-control">
+            <button type="button" class="cell-button" id="primary-choose-file" aria-describedby="primary-file-name">Choose Form CSV</button>
+            <span id="primary-file-name">Using the latest Form responses</span>
+            <input type="file" id="primary-form-file" aria-label="Form responses CSV" accept=".csv,text/csv" hidden>
+          </div>
+        </div>
+        <p id="primary-upload-status" role="status"></p>
+      </section>
+      <div id="form-kpis" class="kpi-grid lower"></div>
+      <div class="analysis-grid lower">
+        <section class="panel"><h3>Reasons by Repeat Status</h3><p>Only includes respondents who gave a clear answer about repeat booking.</p><div id="form-contrast" class="table-wrap"></div><p id="form-reading" class="caption"></p></section>
+        <section class="panel"><h3>How Customers Handled New Needs</h3><p>Respondents could choose different options for different needs, so the groups overlap.</p><div id="form-routes" class="table-wrap"></div><p id="form-check" class="caption"></p></section>
+      </div>
+      <div class="analysis-grid lower">
+        <section class="panel"><h3>Changes Customers Asked For</h3><p>Preferences from respondents who reported a completed job. These suggest what to test.</p><div id="form-preferences" class="dot-chart"></div></section>
+        <section class="panel"><h3>Repeat Bookings by Service</h3><div id="form-segments" class="table-wrap"></div><p class="caption">Service groups are small and some follow-up is incomplete. The Form did not ask about city or household type.</p></section>
+      </div>
+    </section>
+    <section class="view confidence-view" id="confidence" aria-labelledby="confidence-title" hidden>
+      <div class="heading confidence-header"><div><h2 id="confidence-title">Evidence &amp; Confidence</h2><p>Compare what public accounts and Form responses say about repeat bookings.</p></div><span class="pill" id="confidence-status" role="status">Loading research</span></div>
+      <div class="bias-grid lower">
+        <section class="panel"><h3>Negative review bias</h3><p id="confidence-negative"></p><label class="checkline"><input type="checkbox" id="confidence-without-complaints"> Exclude complaint-site posts and records marked negative</label></section>
+        <section class="panel"><h3>Silent customer bias</h3><p id="confidence-silent"></p></section>
+      </div>
+      <section class="panel lower"><div class="heading"><div><h3>Theme Mentions by Source</h3><p>Bars show the share of each sample that mentions the theme, on a 0–100% scale.</p></div><div class="legend confidence-key"><span><i></i> Secondary research</span><span><i class="strong"></i> Google Form</span></div></div><div id="confidence-bars"></div></section>
+      <div class="analysis-grid lower">
+        <section class="panel"><h3>How Well Each Theme Is Supported</h3><p>Select a score to see the evidence. Both sources can mention a theme while describing different behavior.</p><div class="table-wrap" id="confidence-heat"></div></section>
+        <section class="panel"><h3>Confidence and Estimated Impact</h3><p>Impact rates how directly an idea could affect repeat bookings. The actual change is unknown.</p><div id="confidence-scatter"></div><p class="caption">1 means indirect. 2 depends on another constraint. 3 directly affects booking or completion. Themes with the same scores share a point.</p></section>
+      </div>
+      <section class="panel lower"><h3>AI Tag Checks</h3><p>See whether AI and a reviewer read the same public reviews the same way.</p><p class="caption" id="confidence-eval-summary"></p><div id="confidence-eval" class="table-wrap"></div></section>
+      <details class="panel lower"><summary>How Scores and Sample Sizes Work</summary><p>Each check earns 25 points: the theme appears in both sources, a reviewed public account describes a specific action, a Form respondent gives it as a reason, or at least two public platforms support it. Scores show evidence strength. They cannot predict an outcome or estimate market behavior. Sources can share a theme while pointing to different effects. A theme seen in one source only is an evidence gap.</p><p>The public sample counts each eligible record once. Source-traced reviews contribute to theme counts. The reviewed-action check requires a curated or source-checked account. The Form sample includes respondents who reported completing a service and named its category. Each share depends on how the source was collected and what it captured.</p></details>
+    </section>
+  </main>
+  <dialog id="evidence" aria-labelledby="drawer-title"><div class="drawer-heading"><div><p class="eyebrow">SOURCE ACCOUNTS</p><h2 id="drawer-title"></h2></div><form method="dialog"><button class="close" aria-label="Close evidence">×</button></form></div><div id="drawer-content"></div></dialog>
+</body>
+</html>
