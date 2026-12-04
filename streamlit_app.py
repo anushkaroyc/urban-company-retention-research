@@ -34,6 +34,21 @@ def render_dashboard() -> str:
         f"<script>\n{(ASSETS / script).read_text(encoding='utf-8')}\n</script>"
         for script in scripts
     )
+    # Measure the page itself so a shorter tab can shrink the Streamlit iframe.
+    content.append("""
+<script>
+(() => {
+    const frame = window.frameElement;
+    if (!frame) return;
+    const resize = () => {
+        const height = Math.ceil(document.body.getBoundingClientRect().height);
+        frame.style.height = height + "px";
+    };
+    new ResizeObserver(resize).observe(document.body);
+    resize();
+})();
+</script>
+""")
     # Let the dashboard use the full iframe width while retaining its panel gutters.
     html = html.replace("</head>", "<style>body .shell{max-width:none}</style></head>", 1)
     return html.replace("</body>", "\n".join(content) + "\n</body>", 1)
