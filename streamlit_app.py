@@ -45,8 +45,14 @@ st.html("""
 [data-testid="stMainBlockContainer"] {
     width: 100%;
     max-width: none;
-    padding-inline: 0;
-    padding-bottom: 0;
+    padding: 0;
+}
+[data-testid="stHeader"] {
+    background: transparent;
+    pointer-events: none;
+}
+[data-testid="stToolbar"] {
+    pointer-events: auto;
 }
 </style>
 """)
