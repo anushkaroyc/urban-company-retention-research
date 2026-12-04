@@ -34,8 +34,20 @@ def render_dashboard() -> str:
         f"<script>\n{(ASSETS / script).read_text(encoding='utf-8')}\n</script>"
         for script in scripts
     )
+    # Let the dashboard use the full iframe width while retaining its panel gutters.
+    html = html.replace("</head>", "<style>body .shell{max-width:none}</style></head>", 1)
     return html.replace("</body>", "\n".join(content) + "\n</body>", 1)
 
 
 st.set_page_config(page_title="AI powered research analysis | Urban Company", layout="wide")
+st.html("""
+<style>
+[data-testid="stMainBlockContainer"] {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+    padding-bottom: 0;
+}
+</style>
+""")
 st.iframe(render_dashboard(), height="content")
