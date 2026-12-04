@@ -1,0 +1,45 @@
+/* Dashboard presentation scoped away from Evidence & Confidence. */
+body:not(:has(#confidence:not([hidden]))){background:#eef2f6}
+body:not(:has(#confidence:not([hidden]))) .shell{max-width:1500px}
+body:not(:has(#confidence:not([hidden]))) .panel{border-radius:3px;padding:15px 17px}
+body:not(:has(#confidence:not([hidden]))) .hero{margin:12px 0 0;padding:1px 0 3px}
+body:not(:has(#confidence:not([hidden]))) .hero h1{font-size:clamp(1.45rem,2vw,2rem)}
+body:not(:has(#confidence:not([hidden]))) .tabs{margin:8px 0 14px}
+body:not(:has(#confidence:not([hidden]))) .driver-layout{grid-template-columns:minmax(285px,.78fr) minmax(0,1.22fr)}
+body:not(:has(#confidence:not([hidden]))) .driver-tree .tree-node{grid-template-columns:1fr minmax(82px,.34fr);border-radius:3px;gap:6px}
+body:not(:has(#confidence:not([hidden]))) .driver-tree .tree-node strong{font-size:.86rem}
+body:not(:has(#confidence:not([hidden]))) .driver-tree ul ul{margin-left:7px;padding-left:10px}
+body:not(:has(#confidence:not([hidden]))) .driver-tree ul ul li::before{left:-10px;width:9px}
+body:not(:has(#confidence:not([hidden]))) .heading button,.selection-toolbar button,#show-opp-evidence{background:#fff;border:1px solid #a8bcc9;color:#194b57;border-radius:3px;padding:5px 9px;font-size:.81rem}
+.selection-toolbar,.sample-note{background:#e5edf3;border-left:3px solid #507894;padding:7px 10px;font-size:.84rem;margin-top:12px}
+.selection-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.delta{white-space:nowrap;font-variant-numeric:tabular-nums;color:#31495a}
+.segment-link{background:#e9f3ef;color:#165d4c;padding:4px 6px;border:1px solid #cbddd7;border-radius:3px;white-space:nowrap;font-size:.81rem}
+.segment-link[aria-pressed=true]{border-color:#176455;background:#d4eae2}
+.segment-link:disabled{cursor:default;color:#697783;background:#f1f3f6}
+.opportunity-detail{margin-top:12px;padding-top:10px;border-top:2px solid #cfdae3}
+.opportunity-detail h4{margin:0;font-size:.98rem}
+.opportunity-detail dl{display:grid;grid-template-columns:115px 1fr;gap:5px 9px;font-size:.85rem;line-height:1.4}
+.opportunity-detail dt{font-weight:650;color:#24465b}.opportunity-detail dd{margin:0;color:var(--secondary)}
+.opportunity-detail p{font-size:.84rem;margin:5px 0}.opportunity-detail button{margin-top:5px}
+.chart-coverage{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;color:var(--secondary);font-size:.84rem}
+.outcome-key{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 5px;font-size:.73rem;color:var(--secondary)}
+.outcome-key span{display:flex;align-items:center;gap:4px}.outcome-key i{display:block;width:10px;height:10px}
+.outcome-0{background:#167362}.outcome-1{background:#4b708b}.outcome-2{background:#b7c8d3}
+.segment-columns{display:flex;gap:6px;overflow:auto}
+.segment-columns button{display:flex;flex-direction:column;flex:1 0 78px;min-width:0;background:#f8fafc;border:1px solid #d9e3e9;border-radius:3px;padding:4px;color:var(--ink)}
+.segment-columns button[aria-pressed=true]{border-color:#176455;background:#eef7f4}
+.segment-columns button:disabled{cursor:default}
+.column-area{width:100%;flex:0 0 74px;border-bottom:1px solid #9fb0bc;display:flex;align-items:end;justify-content:center}
+.column-stack{display:flex;flex-direction:column-reverse;width:22px}
+.column-name{width:100%;font-size:.73rem;display:block;min-height:2.2em;margin-top:4px;overflow-wrap:anywhere}
+.dot-row{display:grid;grid-template-columns:minmax(100px,1.4fr) 1fr 1.6em;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);text-align:left;padding:7px 2px;width:100%;background:white;font-size:.83rem;color:var(--ink)}
+.dot-track{height:2px;background:#d3dfe8;position:relative;margin-right:5px}
+.dot-track i{width:8px;height:8px;border-radius:50%;background:#1d7664;position:absolute;top:50%;transform:translate(-50%,-50%)}
+button.dot-row:hover{background:#edf5f4}
+.path-flow{overflow:auto}.path-flow svg{display:block;width:100%;min-width:500px;margin:6px 0}
+.path-flow path{fill:none;stroke:#80b4ab;stroke-opacity:.49;cursor:pointer}
+.path-flow path:hover,.path-flow path:focus{stroke:#247362;stroke-opacity:.9}
+.path-flow rect{fill:#286356}.path-flow text{font:12px system-ui;fill:#263f51}
+@media(max-width:940px){body:not(:has(#confidence:not([hidden]))) .driver-layout{grid-template-columns:1fr}}
+@media(max-width:540px){.opportunity-detail dl{grid-template-columns:95px 1fr}.selection-toolbar{align-items:start}}
