@@ -47,16 +47,57 @@ def render_dashboard() -> str:
     new ResizeObserver(resize).observe(document.body);
     resize();
 
-    // Hide the parent toolbar while the iframe's modal is handling clicks.
     const drawer = document.getElementById("evidence");
-    const syncDrawer = () => frame.toggleAttribute("data-evidence-drawer-open", drawer.open);
+    const drawerContent = document.getElementById("drawer-content");
+    const parentPage = frame.ownerDocument;
+    const hostViewport = frame.closest('[data-testid="stMain"]');
+
+    // A fixed dialog inside an iframe otherwise follows the full frame, not the visible page.
+    const positionDrawer = () => {
+        if (!drawer.open) return;
+        const bounds = frame.getBoundingClientRect();
+        const viewport = hostViewport?.getBoundingClientRect();
+        const pageHeight = parentPage.documentElement.clientHeight;
+        const top = Math.max(bounds.top, viewport?.top ?? 0, 0);
+        const bottom = Math.min(bounds.bottom, viewport?.bottom ?? pageHeight, pageHeight);
+        drawer.style.top = (top - bounds.top) + "px";
+        drawer.style.height = Math.max(0, bottom - top) + "px";
+    };
+
+    let drawerEvents;
+    const syncDrawer = () => {
+        frame.toggleAttribute("data-evidence-drawer-open", drawer.open);
+        drawerEvents?.abort();
+        if (!drawer.open) return;
+
+        drawerContent.scrollTop = 0;
+        drawerEvents = new AbortController();
+        const options = {passive: true, signal: drawerEvents.signal};
+        parentPage.addEventListener("scroll", positionDrawer, {...options, capture: true});
+        parentPage.defaultView.addEventListener("resize", positionDrawer, options);
+        window.addEventListener("resize", positionDrawer, options);
+        positionDrawer();
+    };
     new MutationObserver(syncDrawer).observe(drawer, {attributeFilter: ["open"]});
+    window.addEventListener("pagehide", () => drawerEvents?.abort());
     syncDrawer();
 })();
 </script>
 """)
     # Let the dashboard use the full iframe width while retaining its panel gutters.
-    html = html.replace("</head>", "<style>body .shell{max-width:none}</style></head>", 1)
+    html = html.replace("</head>", """
+<style>
+body .shell {max-width: none;}
+#evidence[open] {
+    bottom: auto;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+}
+#drawer-content {overflow: auto;}
+</style>
+</head>
+""", 1)
     return html.replace("</body>", "\n".join(content) + "\n</body>", 1)
 
 
