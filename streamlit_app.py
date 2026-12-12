@@ -46,6 +46,12 @@ def render_dashboard() -> str:
     };
     new ResizeObserver(resize).observe(document.body);
     resize();
+
+    // Hide the parent toolbar while the iframe's modal is handling clicks.
+    const drawer = document.getElementById("evidence");
+    const syncDrawer = () => frame.toggleAttribute("data-evidence-drawer-open", drawer.open);
+    new MutationObserver(syncDrawer).observe(drawer, {attributeFilter: ["open"]});
+    syncDrawer();
 })();
 </script>
 """)
@@ -68,6 +74,9 @@ st.html("""
 }
 [data-testid="stToolbar"] {
     pointer-events: auto;
+}
+body:has(iframe[data-evidence-drawer-open]) [data-testid="stHeader"] {
+    display: none;
 }
 </style>
 """)
